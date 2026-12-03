@@ -5,22 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do List Web App</title>
     <link href="style.css" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
+    <nav id="sidebar">
+        <ul>
+            <li><a href="#All">All Tasks</a></li>
+            <li><a href="#today">Today</a></li>
+            <li><a href="#upcoming">Upcoming</a></li>
+            <li><a href="#completed">Completed</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#settings">Settings</a></li>
+        </ul>
+    </nav>
     <main class="to-do">
-        <h1>My To-Do List</h1>
-        <h2><span id ="date"></span></h2>
+        <h1>To-Do List</h1>
+        <h2>wellcome, <input type="text" id="username" placeholder="Enter your name..."></h2>
+        <h4><span id ="date"></span></h4>
         <div id="input">
             <input type="text" id="tasks" placeholder="Enter Your Task...">
             <button id="add">Add</button>
         </div>
-        <div class="to-do-list">
-
+        <div id="duedate">
+            <label for="date"><i class="fa-regular fa-calendar-days" onclick="setDueDate()"></i></label>
+            <input type="date" id="duedate" hidden>
         </div>
-
+        <div id="category">
+            <label for="category">Category:</label>
+            <select id="category">
+                <option value="personal">Personal</option>
+                <option value="work">Work</option>
+                <option value="study">Study</option>
+                <option value="health &fitness">Health & Fitness</option>
+                <option value="others">Others</option>
+            </select>
+        </div>
+        <div id="analysis">
+            <button id="total">Total Task</button>
+            <button id="completed">Completed Task</button>
+            <button id="remaining">Remaining Task</button>
+        </div>
+        <div id="filter">
+            <button id="all">All</button>
+            <button id="personal">Personal</button>
+            <button id="work">Work</button>
+            <button id="study">Study</button>
+            <button id="health &fitness">Health & Fitness</button>
+            <button id="others">Others</button>
+        </div>
     </main>
     
-
+    
     <script src="script..js"></script>
 </body>
 </html>

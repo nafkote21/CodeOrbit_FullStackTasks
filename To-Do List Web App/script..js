@@ -1,4 +1,4 @@
-//local storage
+//local storage funciton
 const tasksArray = localStorage.getItem("tasks") ? JSON.parse(localStorage.getItem("tasks")) : [];
 console.log(tasksArray);
 document.querySelector("#add").addEventListener("click", () =>{
@@ -6,11 +6,31 @@ document.querySelector("#add").addEventListener("click", () =>{
     createTask(task);
 })
 
+function displayTasks(){
+    let tasks = "";
+    for(let i = 0; i < tasksArray.length; i++){
+        tasks += ` `
+    }
+    document.querySelector("#task-container").innerHTML = tasks;
+    activateDeleteListeners()
+    activateEditListeners()
+    activateSaveListeners()
+    activateCancelListeners()
+}
+
 
 function createTask(task){
     tasksArray.push(task.value)
     localStorage.setItem("tasks" , JSON.stringify(tasksArray))
     location.reload()
+}
+
+//due date calander
+
+function setDueDate(){
+    const dueDate = document.getElementById("duedate").value;
+    document.getElementById("duedate").hidden = false;
+    localStorage.setItem("dueDate", dueDate);
 }
 
 //date function
@@ -22,4 +42,5 @@ function displayDate(){
 
 window.onload = function(){
     displayDate()
+    displayTasks()
 }
