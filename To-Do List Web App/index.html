@@ -1,61 +1,354 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do List Web App</title>
-    <link href="style.css" type="text/css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <title>My To-Do List</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+
 </head>
+
 <body>
-    <nav id="sidebar">
-        <ul>
-            <li><a href="#All">All Tasks</a></li>
-            <li><a href="#today">Today</a></li>
-            <li><a href="#upcoming">Upcoming</a></li>
-            <li><a href="#completed">Completed</a></li>
-            <li><a href="#categories">Categories</a></li>
-            <li><a href="#settings">Settings</a></li>
-        </ul>
-    </nav>
-    <main class="to-do">
-        <h1>To-Do List</h1>
-        <h2>wellcome, <input type="text" id="username" placeholder="Enter your name..."></h2>
-        <h4><span id ="date"></span></h4>
-        <div id="input">
-            <input type="text" id="tasks" placeholder="Enter Your Task...">
-            <button id="add">Add</button>
+
+    <div class="app-container">
+
+        <!-- Sidebar will be loaded here -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-header">
+
+                <button id="menu-toggle" class="menu-toggle"
+                        aria-label="Toggle sidebar"
+                        aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1>My Tasks</h1>
+                    <p>Organize your day and achieve your goals.</p>
+                </div>
+
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+
+                <div>
+                    <h2>
+                        Welcome,
+                        <input type="text"
+                               id="username"
+                               placeholder="Enter your name">
+                    </h2>
+
+                    <p id="date"></p>
+                </div>
+
+                <i class="fa-solid fa-sun welcome-icon"></i>
+
+            </section>
+
+            <!-- Add Task Section -->
+            <section class="task-input-section">
+
+                <h2>Add a New Task</h2>
+
+                <form id="task-form">
+
+                    <div class="input-group">
+
+                        <input type="text"
+                               id="tasks"
+                               placeholder="What do you need to do?"
+                               required>
+
+                        <button type="submit" id="add">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Task
+                        </button>
+
+                    </div>
+
+                    <div class="task-options">
+
+                        <div class="form-group">
+
+                            <label for="due-date">
+                                <i class="fa-regular fa-calendar"></i>
+                                Due Date
+                            </label>
+
+                            <input type="date" id="due-date">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="task-category">
+                                <i class="fa-solid fa-layer-group"></i>
+                                Category
+                            </label>
+
+                            <select id="task-category">
+
+                                <option value="personal">Personal</option>
+                                <option value="work">Work</option>
+                                <option value="study">Study</option>
+                                <option value="health">Health & Fitness</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="other">Other</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="task-priority">
+                                <i class="fa-solid fa-flag"></i>
+                                Priority
+                            </label>
+
+                            <select id="task-priority">
+
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Task Statistics -->
+            <section class="statistics-section">
+
+                <button type="button" class="stat-card active"
+                        data-task-filter="all" aria-pressed="true"
+                        aria-label="Show all tasks">
+                    <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                    <span class="stat-card-content">
+                        <span class="stat-count" id="total-count">0</span>
+                        <span class="stat-label">Total Tasks</span>
+                    </span>
+                </button>
+
+                <button type="button" class="stat-card"
+                        data-task-filter="completed" aria-pressed="false"
+                        aria-label="Show completed tasks">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span class="stat-card-content">
+                        <span class="stat-count" id="completed-count">0</span>
+                        <span class="stat-label">Completed</span>
+                    </span>
+                </button>
+
+                <button type="button" class="stat-card"
+                        data-task-filter="remaining" aria-pressed="false"
+                        aria-label="Show remaining tasks">
+                    <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                    <span class="stat-card-content">
+                        <span class="stat-count" id="remaining-count">0</span>
+                        <span class="stat-label">Remaining</span>
+                    </span>
+                </button>
+
+            </section>
+
+            <!-- Task Filters -->
+            <section class="tasks-section">
+
+                <div class="section-heading">
+                    <h2>Your Tasks</h2>
+
+                    <div class="filter-buttons">
+
+                        <button class="filter-btn active"
+                                data-filter="all">All</button>
+
+                        <button class="filter-btn"
+                                data-filter="personal">Personal</button>
+
+                        <button class="filter-btn"
+                                data-filter="work">Work</button>
+
+                        <button class="filter-btn"
+                                data-filter="study">Study</button>
+
+                        <button class="filter-btn"
+                                data-filter="health">Health</button>
+
+                        <button class="filter-btn"
+                                data-filter="shopping">Shopping</button>
+
+                        <button class="filter-btn"
+                                data-filter="other">Other</button>
+
+                    </div>
+                </div>
+
+                <!-- Tasks will appear here -->
+                <div id="task-list">
+
+                    <div class="empty-state">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <p>No tasks yet. Add your first task!</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <dialog id="delete-dialog" class="confirm-dialog"
+            aria-labelledby="delete-dialog-title"
+            aria-describedby="delete-dialog-message">
+        <h2 id="delete-dialog-title">Delete this task?</h2>
+        <p id="delete-dialog-message">
+            Are you sure you want to delete this task? This action cannot be undone.
+        </p>
+        <div class="confirm-dialog-actions">
+            <button type="button" class="cancel-dialog-btn" id="cancel-delete"
+                    autofocus>Cancel</button>
+            <button type="button" class="confirm-delete-btn" id="confirm-delete">
+                Delete task
+            </button>
         </div>
-        <div id="duedate">
-            <label for="date"><i class="fa-regular fa-calendar-days" onclick="setDueDate()"></i></label>
-            <input type="date" id="duedate" hidden>
+    </dialog>
+
+    <dialog id="settings-dialog" class="settings-dialog"
+            aria-labelledby="settings-title">
+        <div class="settings-header">
+            <div>
+                <h2 id="settings-title">Settings</h2>
+                <p>Personalize your task list.</p>
+            </div>
+            <button type="button" class="settings-close-btn" id="close-settings"
+                    aria-label="Close settings">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
         </div>
-        <div id="category">
-            <label for="category">Category:</label>
-            <select id="category">
-                <option value="personal">Personal</option>
-                <option value="work">Work</option>
-                <option value="study">Study</option>
-                <option value="health &fitness">Health & Fitness</option>
-                <option value="others">Others</option>
-            </select>
-        </div>
-        <div id="analysis">
-            <button id="total">Total Task</button>
-            <button id="completed">Completed Task</button>
-            <button id="remaining">Remaining Task</button>
-        </div>
-        <div id="filter">
-            <button id="all">All</button>
-            <button id="personal">Personal</button>
-            <button id="work">Work</button>
-            <button id="study">Study</button>
-            <button id="health &fitness">Health & Fitness</button>
-            <button id="others">Others</button>
-        </div>
-    </main>
-    
-    
-    <script src="script..js"></script>
+
+        <section class="settings-section">
+            <h3>Appearance</h3>
+            <label class="settings-field">
+                <span>Theme mode</span>
+                <select id="settings-theme-mode">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </label>
+
+            <fieldset class="theme-color-fieldset">
+                <legend>Accent color</legend>
+                <div class="theme-color-options">
+                    <label class="theme-color-choice">
+                        <input type="radio" name="accent-color" value="violet">
+                        <span class="theme-color-swatch"
+                              style="--swatch-color: #805ad5"></span>
+                        <span>Violet</span>
+                    </label>
+                    <label class="theme-color-choice">
+                        <input type="radio" name="accent-color" value="blue">
+                        <span class="theme-color-swatch"
+                              style="--swatch-color: #2563eb"></span>
+                        <span>Blue</span>
+                    </label>
+                    <label class="theme-color-choice">
+                        <input type="radio" name="accent-color" value="green">
+                        <span class="theme-color-swatch"
+                              style="--swatch-color: #16a34a"></span>
+                        <span>Green</span>
+                    </label>
+                    <label class="theme-color-choice">
+                        <input type="radio" name="accent-color" value="rose">
+                        <span class="theme-color-swatch"
+                              style="--swatch-color: #e11d48"></span>
+                        <span>Rose</span>
+                    </label>
+                    <label class="theme-color-choice">
+                        <input type="radio" name="accent-color" value="orange">
+                        <span class="theme-color-swatch"
+                              style="--swatch-color: #ea580c"></span>
+                        <span>Orange</span>
+                    </label>
+                </div>
+            </fieldset>
+        </section>
+
+        <section class="settings-section">
+            <h3>New task defaults</h3>
+            <label class="settings-field">
+                <span>Category</span>
+                <select id="settings-default-category">
+                    <option value="personal">Personal</option>
+                    <option value="work">Work</option>
+                    <option value="study">Study</option>
+                    <option value="health">Health &amp; Fitness</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="other">Other</option>
+                </select>
+            </label>
+            <label class="settings-field">
+                <span>Priority</span>
+                <select id="settings-default-priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </label>
+        </section>
+
+        <section class="settings-section">
+            <h3>Task data</h3>
+            <p class="settings-description">
+                Export a backup or remove all tasks from this browser.
+            </p>
+            <div class="settings-data-actions">
+                <button type="button" class="settings-action-btn"
+                        id="export-tasks">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    Export tasks
+                </button>
+                <button type="button" class="settings-action-btn danger"
+                        id="clear-tasks">
+                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                    Clear all tasks
+                </button>
+            </div>
+        </section>
+        <p class="settings-save-note">Settings are saved automatically.</p>
+    </dialog>
+
+        <!-- JavaScript -->
+    <script src="js/sidebar.js" defer></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>
