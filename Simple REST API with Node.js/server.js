@@ -1,10 +1,39 @@
 const express = require("express");
+//import swagger packages for its documentation
+const swaggerUi = require("swagger-ui-express");
+const swaggerJsdoc = require("swagger-jsdoc");
+
+
 const app = express();  //create an expressapplication
 
-const port = 3000;
+const PORT = 3000;
 
 //middleware
 app.use(express.json());
+
+//swagger configuration
+const swaggerOptions = {
+    definition: {
+        openapi: "3.0.0",
+        info: {
+            title: "Simple REST API with Node.js",
+            version: "1.0.0",
+            description: "A simple REST API built with Node.js and Express."
+        },
+        servers: [
+            {
+                url: `http://localhost:${PORT}`,
+                description: "Development server"
+            }
+        ]
+    },
+    apis: ["./server.js"]
+};
+
+//generate swagger doc
+const swaggerSpec = swaggerJsdoc(swaggerOptions);
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
 
 let notes = [];
 
@@ -13,6 +42,35 @@ let nextId = 1;
 
 //CRUDE operation
 //1. CREATE A NOTE (POST)
+/**
+ * @swagger
+ * /api/notes:
+ *   post:
+ *     summary: Create a new note
+ *     description: Create a new note with a title and content.
+ *     tags: [Notes]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - title
+ *               - content
+ *             properties:
+ *               title:
+ *                 type: string
+ *                 example: "Sample Note Title"
+ *               content:
+ *                 type: string
+ *                 example: "Sample Note Content"
+ *     responses:
+ *      201:
+ *         description: Note created successfully
+ *      400:
+ *        description: Bad request. Title and content are required.
+ */
 
 app.post("/api/notes",(req,res) => {
     const {title, content } = req.body;
@@ -45,11 +103,42 @@ app.post("/api/notes",(req,res) => {
 });
 
 //2. READ ALL NOTES (GET)
+/**
+ * @swagger
+ * /api/notes:
+ *   get:
+ *     summary: Get all notes
+ *     description: Retrieve a list of all notes.
+ *     tags: [Notes]
+ *     responses:
+ *       200:
+ *         description: A list of notes.
+ */
 app.get("/api/notes",(req,res) => {
     res.status(200).json(notes);
 });
 
 //3. VIEW ONE NOTE BY ID
+/**
+ * @swagger
+ * /api/notes/{id}:
+ *   get:
+ *     summary: Get a note by ID
+ *     description: Retrieve a single note by its ID.
+ *     tags: [Notes]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: The ID of the note to retrieve.
+ *     responses:
+ *       200:
+ *         description: Note found and returned successfully.
+ *       404:
+ *         description: Note not found.
+ */
 app.get("/api/notes/:id",(req,res) => {
     const id =Number(req.params.id);
     const note = notes.find(note => note.id === id);
@@ -63,6 +152,41 @@ app.get("/api/notes/:id",(req,res) => {
 });
 
 //4. UPDATE A NOTE(PATCH)
+/**
+ * @swagger
+ * /api/notes/{id}:
+ *   patch:
+ *     summary: Update a note by ID
+ *     description: Update the title and/or content of a note by its ID.
+ *     tags: [Notes]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: The ID of the note to update.
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               title:
+ *                 type: string
+ *                 example: "Updated Note Title"
+ *               content:
+ *                 type: string
+ *                 example: "Updated Note Content"
+ *     responses:
+ *       200:
+ *         description: Note updated successfully.
+ *       400:
+ *         description: Bad request. Title and content must be non-empty strings.
+ *       404:
+ *         description: Note not found.
+ */
 
 app.patch("/api/notes/:id",(req,res) => {
     const id = Number(req.params.id);
@@ -104,6 +228,26 @@ app.patch("/api/notes/:id",(req,res) => {
 });
 
 //5. DELETE A NOTE
+/**
+ * @swagger
+ * /api/notes/{id}:
+ *   delete:
+ *     summary: Delete a note by ID
+ *     description: Delete a note by its ID.
+ *     tags: [Notes]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: The ID of the note to delete.
+ *     responses:
+ *       200:
+ *         description: Note deleted successfully.
+ *       404:
+ *         description: Note not found.
+ */
 app.delete("/api/notes/:id",(req,res) => {
     const id = Number(req.params.id);
 
@@ -123,6 +267,6 @@ app.delete("/api/notes/:id",(req,res) => {
 
 //start the server
 
-app.listen(port, () => {
+app.listen(PORT, () => {
     console.log(`server isrunning at http://localhost:${PORT}`);
 });
