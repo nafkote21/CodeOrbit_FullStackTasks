@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Meaza Yosef about frontend development and project opportunities.">
+    <title>Contact | Meaza Yosef</title>
+    <link rel="icon" href="../asset/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../mediaqueries.css">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body class="inner-page is-loading">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("portfolio-theme") === "dark") {
+                    document.body.classList.add("dark-mode");
+                }
+            } catch (e) {}
+            document.body.classList.add("js-ready");
+        })();
+    </script>
+
+    <div id="page-loader" role="status" aria-live="polite" aria-label="Loading page content">
+        <div class="loader-shell">
+            <div class="loader-nav-skeleton">
+                <div class="skeleton-block skeleton-logo"></div>
+                <div class="loader-pills">
+                    <div class="skeleton-block skeleton-pill"></div>
+                    <div class="skeleton-block skeleton-pill"></div>
+                    <div class="skeleton-block skeleton-pill"></div>
+                    <div class="skeleton-block skeleton-pill"></div>
+                    <div class="skeleton-block skeleton-pill"></div>
+                </div>
+                <div class="skeleton-block skeleton-toggle"></div>
+            </div>
+            <div class="loader-hero-skeleton">
+                <div class="loader-text-col">
+                    <div class="skeleton-block skeleton-eyebrow"></div>
+                    <div class="skeleton-block skeleton-title"></div>
+                    <div class="skeleton-block skeleton-subtitle"></div>
+                </div>
+                <div class="loader-avatar-col">
+                    <div class="skeleton-block skeleton-avatar"></div>
+                </div>
+            </div>
+            <div class="loader-status-bar">
+                <div class="loader-status-info">
+                    <span class="loader-spinner" aria-hidden="true"></span>
+                    <span id="loader-status">Loading contact page...</span>
+                </div>
+                <button type="button" id="loader-skip" class="loader-skip-btn">Continue anyway</button>
+            </div>
+            <div class="loader-progress-track" aria-hidden="true">
+                <div class="loader-progress-fill" id="loader-progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <header id="header">
+        <nav id="desktop-nav" aria-label="Main navigation">
+            <a class="logo" href="../index.html" aria-label="Meaza home">M<span class="logo-dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="./aboutme.html">About</a></li>
+                <li><a href="./skill.html">Skills</a></li>
+                <li><a href="./project.html">Projects</a></li>
+                <li><a href="./contact.html" class="active" aria-current="page">Contact</a></li>
+            </ul>
+            <button id="themeToggleDesktop" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+        </nav>
+        <nav id="mobile-nav" aria-label="Mobile navigation">
+            <a class="logo" href="../index.html" aria-label="Meaza home">M<span class="logo-dot">.</span></a>
+            <div class="mobile-nav-right">
+                <button id="themeToggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <button class="hamburger" type="button" aria-controls="myLinks" aria-expanded="false" aria-label="Open navigation menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+            <div id="myLinks">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="./aboutme.html">About</a></li>
+                    <li><a href="./skill.html">Skills</a></li>
+                    <li><a href="./project.html">Projects</a></li>
+                    <li><a href="./contact.html" class="active" aria-current="page">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="contact" aria-labelledby="contact-title">
+            <div class="section-container" data-reveal>
+                <div class="section-header">
+                    <h1 class="section-title" id="contact-title">Contact Me</h1>
+                    <p class="section-subtitle">Get in touch</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-cards" data-reveal>
+                        <article class="contact-card">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <h2>Email</h2>
+                            <a href="mailto:nafkotemaye2013m@gmail.com">nafkotemaye2013@gmail.com</a>
+                        </article>
+                        <article class="contact-card">
+                            <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+                            <h2>Telegram</h2>
+                            <a href="https://t.me/nafkotemaye" target="_blank" rel="noopener noreferrer">@nafkotemaye</a>
+                        </article>
+                        <article class="contact-card">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <h2>GitHub</h2>
+                            <a href="https://github.com/nafkote21" target="_blank" rel="noopener noreferrer">nafkote21</a>
+                        </article>
+                        <article class="contact-card">
+                            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                            <h2>LinkedIn</h2>
+                            <a href="https://www.linkedin.com/in/meaza-yosef-608a53363/" target="_blank" rel="noopener noreferrer">Meaza Yosef</a>
+                        </article>
+                    </div>
+                    <form class="contact-form" novalidate data-reveal>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your name</label>
+                                <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+                                <small class="field-feedback" id="nameFeedback" aria-live="polite"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your email</label>
+                                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                                <small class="field-feedback" id="emailFeedback" aria-live="polite"></small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="What's this about?" required>
+                            <small class="field-feedback" id="subjectFeedback" aria-live="polite"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+                            <small class="field-feedback" id="messageFeedback" aria-live="polite"></small>
+                        </div>
+                        <button type="submit" id="contactSubmitBtn" class="btn btn-primary btn-submit">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send message
+                        </button>
+                        <p id="contactFormStatus" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a class="footer-logo" href="../index.html" aria-label="Meaza home">M<span class="logo-dot">.</span></a>
+            <ul class="footer-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="./aboutme.html">About</a></li>
+                <li><a href="./skill.html">Skills</a></li>
+                <li><a href="./project.html">Projects</a></li>
+                <li><a href="./contact.html" aria-current="page">Contact</a></li>
+            </ul>
+            <div class="footer-socials">
+                <a href="https://github.com/nafkote21" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                <a href="https://t.me/nafkotemaye" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/meaza-yosef-608a53363/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            </div>
+            <p class="footer-copy">&copy; <span id="currentYear"></span> Meaza Yosef. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>
