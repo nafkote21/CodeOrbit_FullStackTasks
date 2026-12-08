@@ -54,13 +54,13 @@ MY-PORTFOLIO-WEBSITE/
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="screenshoot/home.png" width="600" height="300"/><br><br>
+  <img src="screenshots/home.png" width="600" height="300"/><br><br>
   <p>Home page with light mode</p>
 
-  <img src="screenshoot/homeblack.png" width="600" height="300"/><br><br>
+  <img src="screenshots/homeblack.png" width="600" height="300"/><br><br>
   <p>Home page with dark mode</p>
 
-  <img src="screenshoot/phonesize.png" width="200" height="300"/><br><br>
+  <img src="screenshots/phonesize.png" width="200" height="300"/><br><br>
   <p>Responsive design for phone</p>
 </p>
 
