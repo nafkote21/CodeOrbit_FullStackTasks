@@ -118,6 +118,9 @@ Through this project, I practiced:
 
 **Software Engineering Student | Aspiring Full Stack Developer**
 
+ 🚀 live:
+ link: https://nafkote21.github.io/CodeOrbit_FullStackTasks/todo/
+
 GitHub: https://github.com/nafkote21
 
 ## 📌 Internship
