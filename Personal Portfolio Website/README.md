@@ -1,11 +1,11 @@
 🌐 My Portfolio Website
 
 Welcome to my personal portfolio website!
-This project showcases my skills, projects, and experience as a developer.
+This project showcases my skills, projects, and experience as a Software Engineer.
 
 🚀 Live Demo
 
-👉 
+👉 https://nafkote21.github.io/CodeOrbit_FullStackTasks/portfolio/
 
 
 📌 About the Project
@@ -29,9 +29,14 @@ This is a personal portfolio website built to present:
 ```
 MY-PORTFOLIO-WEBSITE/
 |-cv
-|-images
+|-asset
     |-bakgrounf.jpg
     |- ...
+|── pages
+    |-aboutme.html
+    |-contact.html
+    |-project.html
+    |- skill.html
 │── index.html
 │── mediaqueries.css
 │── script.js
@@ -68,7 +73,7 @@ MY-PORTFOLIO-WEBSITE/
 
  Contact Me
 
-📧 Email: nafkotemaye2013@gmail.com<br>
+📧 Email: nafkotemaye2013m@gmail.com<br>
 📞 Phone: 0993645874<br>
 💻 GitHub: nafkote21
 
